@@ -14,7 +14,7 @@ Open `www/index.html` in a browser. The top-level `index.html` redirects there f
 
 ## Android
 
-The release file is [`SquirrelGoBopomofo.apk`](https://github.com/squirelworks/LanguageStudentDesk/releases/latest/download/SquirrelGoBopomofo.apk), the native app, package `com.squirelworks.squirrelgobopomofo`, signed with the committed debug key. The WebView shell is archived at `archive/webview/bopomofo/` and is not built.
+The release file is [`SquirrelGoBopomofo.apk`](https://github.com/squirrelgo-institute/squirrelgo-bopomofo/releases/latest/download/SquirrelGoBopomofo.apk), the native app, package `com.squirelworks.squirrelgobopomofo`, signed with the committed debug key. The WebView shell is archived at `archive/webview/bopomofo/` and is not built.
 
 From the repo root:
 

@@ -359,7 +359,13 @@ fun WriteScreen(
     val item = items[index]
     val parts = partsOf(index)
     val model = parts.getOrNull(part)?.let { strokes[it].orEmpty() }.orEmpty()
-    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    fun stepItem(delta: Int) {
+        val step = com.squirelworks.lsd.core.trainer.stepWrite(index, part, parts.size, { partsOf(it).size }, items.size, delta)
+        index = step.first
+        part = step.second
+        message = ""
+    }
+    Column(Modifier.swipePrevNext(onStep = ::stepItem).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = onBack) { Text("‹") }
         Text("Write ${item.reading}", style = MaterialTheme.typography.titleLarge)
         Text("${script.title} · ${index + 1} of ${items.size}")
@@ -418,21 +424,11 @@ fun WriteScreen(
             val atStart = index <= 0 && part <= 0
             val atEnd = index >= items.size - 1 && (parts.isEmpty() || part >= parts.size - 1)
             TextButton(
-                onClick = {
-                    val step = com.squirelworks.lsd.core.trainer.stepWrite(index, part, parts.size, { partsOf(it).size }, items.size, -1)
-                    index = step.first
-                    part = step.second
-                    message = ""
-                },
+                onClick = { stepItem(-1) },
                 enabled = !atStart,
             ) { Text("‹ Prev") }
             TextButton(
-                onClick = {
-                    val step = com.squirelworks.lsd.core.trainer.stepWrite(index, part, parts.size, { partsOf(it).size }, items.size, 1)
-                    index = step.first
-                    part = step.second
-                    message = ""
-                },
+                onClick = { stepItem(1) },
                 enabled = !atEnd,
             ) { Text("Next ›") }
         }

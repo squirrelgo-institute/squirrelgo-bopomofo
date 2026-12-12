@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
@@ -179,6 +180,9 @@ fun KanaApp(
         else -> lightColorScheme(primary = accent)
     }
     MaterialTheme(colorScheme = colors) {
+        // Paint the theme background and text colour. Without this the window's own
+        // background (the dark Theme.Material grey on Android) showed through in light mode.
+        Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
         Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
@@ -458,6 +462,7 @@ fun KanaApp(
             )
         }
         }
+        }
     }
 }
 
@@ -688,7 +693,7 @@ private fun DetailPage(
     }
     var play by remember(glyph) { mutableStateOf(false) }
     val stat = progress.stat("${script.id}|$glyph")
-    Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.swipePrevNext(onStep = onStep).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text("‹") }
             Text(cell?.r ?: glyph, style = MaterialTheme.typography.titleLarge)
